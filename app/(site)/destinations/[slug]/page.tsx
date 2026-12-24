@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fit } from "@/components/fit";
 import { Mosaic } from "@/components/mosaic";
+import { Photo } from "@/components/photo";
 import { TripCard } from "@/components/trip-card";
 import { getDestination, getDestinations, getTrips } from "@/lib/catalogue";
 
@@ -21,12 +23,13 @@ export default async function DestinationPage({ params }: Props) {
   const trips = (await getTrips()).filter((t) => t.destination.slug === place.slug);
   const ask = `/contact?destination=${encodeURIComponent(place.name)}`;
   return (
+    <>
+    <header className="cover">
+      <Photo id={place.photo} sizes="100vw" eager />
+      <div className="wrap"><p className="crumbs"><Link href="/destinations">Destinations</Link></p><h1><Fit cap={26} phone={50}>{place.name}</Fit></h1></div>
+    </header>
     <div className="wrap">
-      <header className="pagehead">
-        <p className="crumbs"><Link href="/destinations">Destinations</Link></p>
-        <h1>{place.name}</h1><p className="lead">{place.summary}</p>
-      </header>
-      <Mosaic photos={[place.photo, ...place.gallery]} />
+      <p className="opener">{place.summary}</p>
       <dl className="facts4">
         <div><dt>Best months</dt><dd>{place.best_months}</dd></div>
         <div><dt>Getting there</dt><dd>{place.flight_time}</dd></div>
@@ -34,6 +37,7 @@ export default async function DestinationPage({ params }: Props) {
         <div><dt>Language</dt><dd>{place.language}</dd></div>
       </dl>
       <div className="prose lead" style={{ marginTop: 48 }}>{place.body.map((p) => <p key={p}>{p}</p>)}</div>
+      {place.gallery.length > 0 && <div style={{ marginTop: 56 }}><Mosaic photos={place.gallery} eager={false} /></div>}
       <section className="section">
         {trips.length > 0 ? (
           <><div className="sectionhead"><h2>Trips in {place.name}</h2><Link className="link" href={ask}>Plan something different</Link></div>
@@ -43,5 +47,6 @@ export default async function DestinationPage({ params }: Props) {
         )}
       </section>
     </div>
+    </>
   );
 }

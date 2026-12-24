@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHead } from "@/components/page-head";
 import { Photo } from "@/components/photo";
 
 export const metadata: Metadata = { title: "About", description: "Who Luxpackers is and how we plan a trip.", alternates: { canonical: "/about" } };
@@ -11,7 +12,7 @@ const blocks = [
 export default function About() {
   return (
     <div className="wrap">
-      <header className="pagehead"><h1>Travel thoughtfully. Remember it forever.</h1><p className="lead">Luxpackers designs considered journeys: dependable planning, meaningful local experiences and personal support.</p></header>
+      <PageHead title="Travel thoughtfully. Remember it forever." tone="red"><p className="lead">Luxpackers designs considered journeys: dependable planning, meaningful local experiences and personal support.</p></PageHead>
       <ul className="rows">{blocks.map((b) => <li key={b.title}><div className="frame r32"><Photo id={b.photo} sizes="(max-width: 760px) 100vw, 45vw" /></div><div><h2>{b.title}</h2><p>{b.text}</p></div></li>)}</ul>
       <p style={{ marginTop: 40 }}><Link className="button" href="/contact">Plan a trip with us</Link></p>
     </div>

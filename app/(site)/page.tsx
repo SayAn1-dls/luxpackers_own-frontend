@@ -1,66 +1,84 @@
 import Link from "next/link";
+import { Fit } from "@/components/fit";
 import { Photo } from "@/components/photo";
-import { PlaceCard } from "@/components/place-card";
-import { TripCard } from "@/components/trip-card";
+import { Stage } from "@/components/stage";
 import { stories } from "@/content/stories";
 import { getDestinations, getTrips } from "@/lib/catalogue";
-import { nextMonths } from "@/lib/format";
+import { length, nextMonths, rupees } from "@/lib/format";
 
 export const revalidate = 3600;
-const front = ["bali", "turkey", "himachal-pradesh", "vietnam", "tanzania"];
+const front = ["bali", "turkey", "vietnam", "himachal-pradesh", "tanzania"];
 const picks = ["best-of-bali", "turkey-istanbul-cappadocia", "spiti-expedition"];
+const steps = [
+  { title: "Tell us", text: "A place, a month, or just a feeling. Send it in a minute, without an account." },
+  { title: "We plan", text: "One of our team gets in touch, then shapes the route, stays and budget until it is right." },
+  { title: "You go", text: "Every stay and transfer is checked before you leave, and a person answers if plans change." },
+];
 
 export default async function Home() {
   const [places, trips] = await Promise.all([getDestinations(), getTrips()]);
   const by = <T extends { slug: string }>(list: T[], slugs: string[]) => slugs.flatMap((s) => list.filter((x) => x.slug === s));
   return (
     <>
-      <section className="hero wrap">
-        <div className="top">
-          <h1>Unforgettable journeys, quietly looked after.</h1>
-          <p className="lead">We plan trips across India and abroad, day by day, and stay on call until you are home.</p>
+      <Stage slides={by(places, front).map((p, i) => ({
+        slug: p.slug, name: p.name,
+        photo: <Photo id={p.photo} sizes="100vw" eager={i === 0} />,
+        title: <Fit cap={26} phone={50}>{p.name}</Fit>,
+      }))}>
+        <h1><span>Unforgettable journeys, quietly looked after.</span></h1>
+      </Stage>
+
+      <form className="finder" action="/trips">
+        <label>Where
+          <select name="to" defaultValue=""><option value="">Anywhere</option>{places.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}</select>
+        </label>
+        <label>When
+          <select name="month" defaultValue=""><option value="">Any month</option>{nextMonths().map((m) => <option key={m}>{m}</option>)}</select>
+        </label>
+        <label>Travellers
+          <select name="people" defaultValue="2">{[1, 2, 3, 4, 5, 6, 8, 10, 12].map((n) => <option key={n}>{n}</option>)}</select>
+        </label>
+        <button className="button">Find trips</button>
+      </form>
+
+      <section className="section">
+        <div className="sectionhead wrap"><h2>Pick a place. Any place.</h2><Link className="link" href="/destinations">All {places.length} destinations</Link></div>
+        <ul className="blinds">
+          {places.map((p) => (
+            <li key={p.slug}>
+              <Link href={`/destinations/${p.slug}`} prefetch={false} aria-label={p.name}>
+                <Photo id={p.photo} sizes="(max-width: 900px) 100vw, 50vw" alt="" />
+                <span className="thin">{p.name}</span>
+                <span className="open"><Fit cap={27} phone={24}>{p.name}</Fit><span className="line">{p.summary}</span></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="section">
+        <div className="sectionhead wrap"><h2>Three good places to start</h2><Link className="link" href="/trips">All {trips.length} trips</Link></div>
+        <div className="stack">
+          {by(trips, picks).map((t) => (
+            <article key={t.id}>
+              <Photo id={t.photo} sizes="(max-width: 900px) 100vw, 50vw" />
+              <div className="side">
+                <h3>{t.name}</h3>
+                <p>{t.route.join(" – ")}</p>
+                <p className="cost">{t.price_inr ? <><span>{length(t.nights)}, from</span>{rupees(t.price_inr)}</> : <><span>{length(t.nights)}</span>Ask us</>}</p>
+                <Link className="button" href={`/trips/${t.slug}`} prefetch={false} aria-label={`See ${t.name}`}>See this trip</Link>
+              </div>
+            </article>
+          ))}
         </div>
-        <form className="finder" action="/trips">
-          <label>Where
-            <select name="to" defaultValue=""><option value="">Anywhere</option>{places.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}</select>
-          </label>
-          <label>When
-            <select name="month" defaultValue=""><option value="">Any month</option>{nextMonths().map((m) => <option key={m}>{m}</option>)}</select>
-          </label>
-          <label>Travellers
-            <select name="people" defaultValue="2">{[1, 2, 3, 4, 5, 6, 8, 10, 12].map((n) => <option key={n}>{n}</option>)}</select>
-          </label>
-          <button className="button">Find trips</button>
-        </form>
-      </section>
-      <figure className="herophoto">
-        <Photo id="komodo" sizes="100vw" eager />
-        <figcaption className="wrap caption">Padar Island, Komodo National Park</figcaption>
-      </figure>
-
-      <section className="section wrap">
-        <div className="sectionhead"><h2>Where to next</h2><Link className="link" href="/destinations">All {places.length} destinations</Link></div>
-        <div className="places feature">{by(places, front).map((p, i) => <PlaceCard key={p.slug} place={p} big={i < 2} />)}</div>
       </section>
 
-      <section className="section wrap">
-        <div className="sectionhead"><h2>Three good places to start</h2><Link className="link" href="/trips">All {trips.length} trips</Link></div>
-        <div className="trips">{by(trips, picks).map((t) => <TripCard key={t.id} trip={t} />)}</div>
+      <section className="how wrap" aria-label="How it works">
+        <ol>{steps.map((s) => <li key={s.title}><h2><Fit cap={13}>{s.title}</Fit></h2><p>{s.text}</p></li>)}</ol>
       </section>
 
-      <section className="band">
+      <section className="voices">
         <div className="wrap">
-          <h2>How it works</h2>
-          <ol className="steps">
-            <li><h3>Tell us the idea</h3><p>A place, a month, or just a feeling. Send it in a minute, without an account.</p></li>
-            <li><h3>We plan it with you</h3><p>One of our team gets in touch, then shapes the route, stays and budget until it is right.</p></li>
-            <li><h3>You go. We stay on call</h3><p>Every stay and transfer is checked before you leave, and a person answers if plans change.</p></li>
-          </ol>
-        </div>
-      </section>
-
-      <section className="section wrap">
-        <div className="voices">
           <blockquote>
             <p>“From the private sunset cruise in Santorini to the secluded villa in Bali, every moment was pure magic. They thought of details we hadn’t even considered.”</p>
             <footer>Nidhi and Pihu, honeymoon</footer>
@@ -74,15 +92,17 @@ export default async function Home() {
 
       <section className="section wrap">
         <div className="sectionhead"><h2>Read before you pack</h2><Link className="link" href="/stories">All stories</Link></div>
-        <div className="places">
+        <div className="tales">
           {stories.slice(0, 3).map((s) => (
-            <Link key={s.slug} className="place" href={`/stories/${s.slug}`} prefetch={false}>
-              <div className="frame r32"><Photo id={s.photo} sizes="(max-width: 760px) 100vw, 33vw" /></div>
+            <Link key={s.slug} href={`/stories/${s.slug}`} prefetch={false}>
+              <div className="frame"><Photo id={s.photo} sizes="(max-width: 760px) 100vw, 58vw" /></div>
               <h3>{s.title}</h3><p>{s.summary}</p>
             </Link>
           ))}
         </div>
       </section>
+
+      <Link className="shout" href="/contact"><span className="wrap"><Fit cap={24}>Where to?</Fit><span className="line">Tell us the idea. A person on our team will reply.</span></span></Link>
     </>
   );
 }

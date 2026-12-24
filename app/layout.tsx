@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const spectral = localFont({
-  variable: "--font-spectral", display: "swap",
-  src: [{ path: "../node_modules/@fontsource/spectral/files/spectral-latin-400-normal.woff2", weight: "400" }],
+const anybody = localFont({
+  variable: "--font-anybody", display: "swap", weight: "100 900",
+  src: "../node_modules/@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2",
+  declarations: [{ prop: "font-stretch", value: "50% 150%" }],
 });
 const poppins = localFont({
   variable: "--font-poppins", display: "swap",
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
   description,
   openGraph: { siteName: "Luxpackers", type: "website", locale: "en_IN", description, images: ["/photos/komodo-1280.webp"] },
 };
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#082c45" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en-IN" className={`${spectral.variable} ${poppins.variable}`}><body>{children}</body></html>;
+  return <html lang="en-IN" className={`${anybody.variable} ${poppins.variable}`}><body>{children}</body></html>;
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHead } from "@/components/page-head";
 import { Photo } from "@/components/photo";
 import { getDepartures } from "@/lib/catalogue";
 import { day, price } from "@/lib/format";
@@ -11,7 +12,7 @@ export default async function GroupTrips() {
   const departures = await getDepartures();
   return (
     <div className="wrap">
-      <header className="pagehead"><h1>Group trips</h1><p className="lead">Join a scheduled departure and meet your travel crew, or bring your own and we will run it just for you.</p></header>
+      <PageHead title="Group trips" poster><p className="lead">Join a scheduled departure and meet your travel crew, or bring your own and we will run it just for you.</p></PageHead>
       {departures.length > 0 ? (
         <ul className="rows">{departures.map((d) => (
           <li key={d.id}>

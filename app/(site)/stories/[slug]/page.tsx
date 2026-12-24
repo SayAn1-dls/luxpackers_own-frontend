@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Mosaic } from "@/components/mosaic";
+import { PageHead } from "@/components/page-head";
 import { stories } from "@/content/stories";
 
 export const dynamicParams = false;
@@ -19,7 +20,7 @@ export default async function StoryPage({ params }: Props) {
   if (!s) notFound();
   return (
     <article className="wrap">
-      <header className="pagehead"><p className="crumbs"><Link href="/stories">Travel stories</Link></p><h1>{s.title}</h1><p className="lead">{s.summary}</p></header>
+      <PageHead title={s.title} tone="red" crumb={{ href: "/stories", label: "Travel stories" }}><p className="lead">{s.summary}</p></PageHead>
       <Mosaic photos={[s.photo]} />
       <div className="prose lead" style={{ marginTop: 48 }}>
         {s.body.map((b, i) => <div key={i}>{b.heading && <h2>{b.heading}</h2>}<p>{b.text}</p></div>)}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHead } from "@/components/page-head";
 import { Photo } from "@/components/photo";
 import { stories } from "@/content/stories";
 
@@ -8,7 +9,7 @@ export const metadata: Metadata = { title: "Travel stories", description: "Pract
 export default function Stories() {
   return (
     <div className="wrap">
-      <header className="pagehead"><h1>Travel stories</h1><p className="lead">Practical reading: when to go, how to split your days and what to expect. For quick advice, see our <Link href="/tips">travel tips</Link>.</p></header>
+      <PageHead title="Travel stories" poster><p className="lead">Practical reading: when to go, how to split your days and what to expect. For quick advice, see our <Link href="/tips">travel tips</Link>.</p></PageHead>
       <div className="rows">{stories.map((s) => (
         <article key={s.slug}>
           <div className="frame r32"><Photo id={s.photo} sizes="(max-width: 760px) 100vw, 45vw" /></div>

@@ -74,7 +74,7 @@ Then set `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` and `WHATSAPP_OWNER_NUMBER
 | `npm run check:secrets` | That no private value is in the repository or sent to browsers (needs a build) |
 | `npm run test:load` | Requests per second on this computer (needs the site running) |
 
-`test:db` and `test:flows` use the database in `.env.local`. They create temporary accounts and enquiries and remove them afterwards.
+`test:db` and `test:flows` use the database in `.env.local`. They create temporary accounts and enquiries and remove them afterwards. Run them one after the other: they share the alert queue.
 
 ## Before going live
 

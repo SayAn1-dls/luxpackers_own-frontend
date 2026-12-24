@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/page-head";
 import { PlaceCard } from "@/components/place-card";
 import { getDestinations } from "@/lib/catalogue";
 
@@ -9,7 +10,7 @@ export default async function Destinations() {
   const places = await getDestinations();
   return (
     <div className="wrap">
-      <header className="pagehead"><h1>Destinations</h1><p className="lead">Places we know well enough to plan properly.</p></header>
+      <PageHead title="Destinations" poster><p className="lead">Places we know well enough to plan properly.</p></PageHead>
       {(["International", "India"] as const).map((region, i) => (
         <section key={region} className={i ? "section" : ""}>
           <h2 className="blocktitle">{region === "India" ? "Within India" : "Further away"}</h2>

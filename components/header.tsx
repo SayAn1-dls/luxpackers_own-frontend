@@ -27,7 +27,7 @@ export function Header() {
       <a className="skip" href="#main">Skip to content</a>
       <div className="wrap">
         <Link className="logo" href="/" prefetch={false} aria-label="Luxpackers home">
-          <img src="/brand/logo.png" width={480} height={204} alt="Luxpackers" />
+          <img src="/brand/logo-light.png" width={480} height={204} alt="Luxpackers" />
         </Link>
         <nav className="nav" aria-label="Main">
           {mainNav.map((item) => <Link key={item.href} href={item.href} aria-current={current(item.href)}>{item.label}</Link>)}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { Mosaic } from "@/components/mosaic";
+import { PageHead } from "@/components/page-head";
 import { TripCard } from "@/components/trip-card";
 import { getTrip, getTrips } from "@/lib/catalogue";
 import { nextMonths, price } from "@/lib/format";
@@ -24,10 +25,7 @@ export default async function TripPage({ params }: Props) {
     .sort((a, b) => Number(b.destination.slug === trip.destination.slug) - Number(a.destination.slug === trip.destination.slug)).slice(0, 3);
   return (
     <div className="wrap">
-      <header className="pagehead">
-        <p className="crumbs"><Link href={`/destinations/${trip.destination.slug}`}>{trip.destination.name}</Link></p>
-        <h1>{trip.name}</h1><p className="lead">{trip.summary}</p>
-      </header>
+      <PageHead title={trip.name} crumb={{ href: `/destinations/${trip.destination.slug}`, label: trip.destination.name }}><p className="lead">{trip.summary}</p></PageHead>
       <Mosaic photos={[trip.photo, ...trip.gallery]} />
       <div className="detail">
         <div>
