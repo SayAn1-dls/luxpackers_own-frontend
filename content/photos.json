@@ -1,0 +1,308 @@
+{
+  "bali-rice": {
+    "alt": "Rice terraces in Bali",
+    "width": 1920,
+    "height": 1280,
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg"
+  },
+  "bali-temple": {
+    "alt": "Ulun Danu Bratan temple on Lake Bratan, Bali",
+    "width": 1920,
+    "height": 1280,
+    "author": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brantan_Bali_Pura-Ulun-Danu-Bratan-01.jpg"
+  },
+  "penida": {
+    "alt": "Kelingking Beach, Nusa Penida",
+    "width": 1920,
+    "height": 1440,
+    "author": "Chainwit",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kelingking_Beach_(T-Rex_Bay)_of_Nusa_Penida,_Bali_(2025)_-_img_07.jpg"
+  },
+  "komodo": {
+    "alt": "Bays of Padar Island, Komodo National Park",
+    "width": 1920,
+    "height": 1275,
+    "author": "Jakub Hałun",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Padar_Island,_Komodo_National_Park,_Indonesia,_20250822_0934_2664.jpg"
+  },
+  "dragon": {
+    "alt": "A Komodo dragon",
+    "width": 1920,
+    "height": 1515,
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Komodo_dragon_(Varanus_komodoensis).jpg"
+  },
+  "halong": {
+    "alt": "Boats among the islands of Ha Long Bay",
+    "width": 1920,
+    "height": 1280,
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay,_Vietnam,_View_from_above.jpg"
+  },
+  "hoian": {
+    "alt": "Lanterns over a street in Hoi An",
+    "width": 1920,
+    "height": 1440,
+    "author": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lanterns_in_Hoi_An_3.jpg"
+  },
+  "ninhbinh": {
+    "alt": "A rowing boat at Trang An, Ninh Binh",
+    "width": 1920,
+    "height": 1282,
+    "author": "Jakub Hałun",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trang_An_Landscape_Complex,_Ninh_Binh_Province,_Vietnam,_20240202_1433_5283.jpg"
+  },
+  "cappadocia": {
+    "alt": "Hot air balloons over Cappadocia",
+    "width": 1920,
+    "height": 1281,
+    "author": "Wolfgang Moroder.  \n\nFeel free to use my photos, but ple",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hot_air_balloon_start_in_Cappadocia_2014.jpg"
+  },
+  "istanbul": {
+    "alt": "Hagia Sophia, Istanbul",
+    "width": 1920,
+    "height": 1282,
+    "author": "Arild Vågen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg"
+  },
+  "pamukkale": {
+    "alt": "White terraces of Pamukkale",
+    "width": 1920,
+    "height": 1281,
+    "author": "A.Savin",
+    "license": "FAL",
+    "licenseUrl": "http://artlibre.org/licence/lal/en",
+    "source": "https://commons.wikimedia.org/wiki/File:TR_Pamukkale_White_Terraces_asv2020-02_img14.jpg"
+  },
+  "thai-phiphi": {
+    "alt": "Maya Bay, Phi Phi Islands",
+    "width": 1920,
+    "height": 1439,
+    "author": "Nnthurber",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Maya_Bay_enclosed_limestone_cliffs_and_turquoise_water_Ko_Phi_Phi_Le.jpg"
+  },
+  "krabi": {
+    "alt": "A longtail boat at Railay, Krabi",
+    "width": 1920,
+    "height": 1280,
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Railay,_Krabi,_Boat,_Thailand.jpg"
+  },
+  "bangkok": {
+    "alt": "Wat Arun, Bangkok",
+    "width": 1920,
+    "height": 1281,
+    "author": "BerryJ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_sculptures_of_two_mythical_giant_demons,_Thotsakan_and_Sahatsadecha,_guarding_the_eastern_gate_of_the_main_chapel_of_Wat_Arun,_Bangkok.jpg"
+  },
+  "kl": {
+    "alt": "Kuala Lumpur skyline with the Petronas Towers",
+    "width": 1920,
+    "height": 1280,
+    "author": "James Kerwin from Tbilisi",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_(49171985716).jpg"
+  },
+  "langkawi": {
+    "alt": "Langkawi Sky Bridge",
+    "width": 1920,
+    "height": 1281,
+    "author": "Engin Akyurt",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Langkawi_Sky_Bridge_(November_2016).jpg"
+  },
+  "penang": {
+    "alt": "Kek Lok Si temple, Penang",
+    "width": 1920,
+    "height": 1308,
+    "author": "Supanut Arunoprayote.\n\nFeel free to use any of my images",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kek_Lok_Si_Temple_(I).jpg"
+  },
+  "dubai": {
+    "alt": "Burj Khalifa and the Dubai skyline at dusk",
+    "width": 1920,
+    "height": 1440,
+    "author": "Sergei Gussev",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Night_View_01.jpg"
+  },
+  "dubai-desert": {
+    "alt": "Sand dunes near Dubai",
+    "width": 1920,
+    "height": 1279,
+    "author": "Gfilip",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dubai_desert_dunes_1.jpg"
+  },
+  "spiti": {
+    "alt": "Key Monastery, Spiti",
+    "width": 1920,
+    "height": 1280,
+    "author": "Prasad Gaude",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Key_Monastery_-_Spiti_-Himachal_Pradesh_MG_6796.jpg"
+  },
+  "chandratal": {
+    "alt": "Chandratal Lake",
+    "width": 1920,
+    "height": 1280,
+    "author": "Lodhra",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chandratal_1.JPG"
+  },
+  "manali": {
+    "alt": "Solang Valley near Manali",
+    "width": 1920,
+    "height": 1440,
+    "author": "Harvinder Chandigarh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Solang_Valley_,Manali,_Himachal_Pardes,_India.JPG"
+  },
+  "bir": {
+    "alt": "Paragliders over Bir",
+    "width": 1920,
+    "height": 1282,
+    "author": "PanWoyteczek",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paragliding_at_Bir,_HP.jpg"
+  },
+  "sikkim": {
+    "alt": "Kangchenjunga",
+    "width": 1920,
+    "height": 1440,
+    "author": "atanudawn",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kangchenjunga_-_panoramio_(749).jpg"
+  },
+  "tsomgo": {
+    "alt": "Tsomgo Lake in winter",
+    "width": 1920,
+    "height": 1440,
+    "author": "Kuldeepburjbhalaike",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Changu_(Tsomgo)_Lake.jpg"
+  },
+  "tanzania": {
+    "alt": "A lion in the Serengeti",
+    "width": 1920,
+    "height": 1281,
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:002_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "ngorongoro": {
+    "alt": "Zebras in the Ngorongoro Crater",
+    "width": 1920,
+    "height": 1280,
+    "author": "Roryjm0",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zebra_herd_in_Ngorongoro_Crater_03.jpg"
+  },
+  "kaindy": {
+    "alt": "Sunken forest of Lake Kaindy",
+    "width": 1920,
+    "height": 1280,
+    "author": "RS128",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B7.%D0%9A%D0%90%D0%98%D0%9D%D0%94%D0%AB.jpg"
+  },
+  "kolsai": {
+    "alt": "Kolsai Lake",
+    "width": 1920,
+    "height": 1272,
+    "author": "Aigerim Bekova",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D3%A9%D0%BB%D1%81%D0%B0%D0%B9_%D0%BC%D0%B5%D0%BD_%D1%82%D0%B0%D1%83%D0%BB%D0%B0%D1%80._%D0%9A%D0%BE%D0%BB%D1%8C%D1%81%D0%B0%D0%B9_%D0%B8_%D0%B3%D0%BE%D1%80%D1%8B._Kolsai_and_mountains.jpg"
+  },
+  "charyn": {
+    "alt": "Charyn Canyon",
+    "width": 1920,
+    "height": 1181,
+    "author": "Bgag",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Charyn_Canyon,_Kazakhstan_04.jpg"
+  },
+  "oman": {
+    "alt": "Wadi Shab, Oman",
+    "width": 1920,
+    "height": 1280,
+    "author": "dconvertini",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wadi_Shab,_Oman_-_2024_14.jpg"
+  },
+  "oman2": {
+    "alt": "A camel in the Wahiba Sands",
+    "width": 1920,
+    "height": 1276,
+    "author": "albinfo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Camels_in_Wahiba_Sands_03.jpg"
+  },
+  "varanasi": {
+    "alt": "The ghats of Varanasi",
+    "width": 1920,
+    "height": 1245,
+    "author": "Marcin Białek",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Varanasi_2010_ghats3.jpg"
+  },
+  "taj": {
+    "alt": "The Taj Mahal reflected in the Yamuna",
+    "width": 1920,
+    "height": 1272,
+    "author": "Antrix3",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aks_The_Reflection_Taj_Mahal.jpg"
+  }
+}

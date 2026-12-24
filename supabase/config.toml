@@ -1,0 +1,72 @@
+# Settings for the hosted Supabase project. Apply with `supabase config push`.
+project_id = "luxpackers"
+
+[api]
+enabled = true
+port = 55321
+schemas = ["public"]
+max_rows = 500
+
+[db]
+port = 55322
+shadow_port = 55320
+major_version = 17
+
+[db.pooler]
+enabled = false
+
+[db.migrations]
+enabled = true
+
+[db.seed]
+enabled = false
+
+[realtime]
+enabled = false
+
+[studio]
+enabled = true
+port = 55323
+
+[local_smtp]
+enabled = true
+port = 55324
+
+[storage]
+enabled = false
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+minimum_password_length = 10
+password_requirements = "letters_digits"
+
+[auth.email]
+enabled = true
+double_confirm_changes = true
+# Turn on once custom SMTP is connected (see README, "Before going live").
+enable_confirmations = false
+secure_password_change = true
+max_frequency = "10s"
+
+[auth.rate_limit]
+email_sent = 60
+sign_in_sign_ups = 60
+
+[auth.external.google]
+# Turn on together with GOOGLE_SIGN_IN=on once the Google client exists.
+enabled = false
+client_id = "env(GOOGLE_CLIENT_ID)"
+secret = "env(GOOGLE_CLIENT_SECRET)"
+skip_nonce_check = false
