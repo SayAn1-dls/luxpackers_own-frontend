@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export type Slide = { slug: string; name: string; photo: ReactNode; title: ReactNode };
-const HOLD = 5000;
+const HOLD = 7000;
 
 export function Stage({ slides, children }: { slides: Slide[]; children: ReactNode }) {
   const [[now, before], show] = useState([0, -1]);
@@ -31,7 +31,7 @@ export function Stage({ slides, children }: { slides: Slide[]; children: ReactNo
           <Link className="name" href={`/destinations/${s.slug}`} prefetch={false}>{s.title}</Link>
         </div>
       ))}
-      <div className="stagetop">{children}</div>
+      {children}
       <div className="picker">
         {slides.map((s, i) => <button key={s.slug} type="button" aria-pressed={i === now} onClick={() => choose(i)}>{s.name}</button>)}
         <button type="button" className="pause" onClick={() => { touched.current = true; setReady(true); setPlaying(!playing); }}>{playing ? "Pause" : "Play"}</button>

@@ -7,7 +7,7 @@ export function PageHead({ title, poster = false, tone = "gold", crumb, children
   return (
     <header className={`pagehead ${tone}`}>
       {crumb && <p className="crumbs"><Link href={crumb.href}>{crumb.label}</Link></p>}
-      <h1 className={poster ? "poster" : undefined}>{poster ? <Fit cap={17} phone={34}>{title}</Fit> : title}</h1>
+      <h1 className={poster ? "poster" : undefined}>{poster ? <Fit cap={11} phone={26}>{title}</Fit> : title}</h1>
       {children}
     </header>
   );

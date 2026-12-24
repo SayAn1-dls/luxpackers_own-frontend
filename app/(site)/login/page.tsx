@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { signIn } from "@/app/actions";
 import { ActionForm } from "@/components/action-form";
 import { GoogleButton } from "@/components/google-button";
+import { env } from "@/lib/env";
 import { safeNext } from "@/lib/safe-next";
 import { getViewer } from "@/lib/session";
 
@@ -22,8 +23,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
     <div className="auth">
       <h1>Welcome back</h1><p>Sign in to see your enquiries and saved trips.</p>
       {problem && <p className="notice bad" role="alert" style={{ marginTop: 24 }}>{problem}</p>}
-      <GoogleButton next={next} />
-      <p className="or">or use your email</p>
+      {env.googleReady && <><GoogleButton next={next} /><p className="or">or use your email</p></>}
       <ActionForm action={signIn} submit="Sign in">
         <input type="hidden" name="next" value={next} />
         <div className="field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" autoComplete="email" required /></div>

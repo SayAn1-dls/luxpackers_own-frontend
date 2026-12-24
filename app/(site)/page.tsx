@@ -2,18 +2,23 @@ import Link from "next/link";
 import { Fit } from "@/components/fit";
 import { Photo } from "@/components/photo";
 import { Stage } from "@/components/stage";
+import { TripCard } from "@/components/trip-card";
 import { Wild } from "@/components/wild";
 import { stories } from "@/content/stories";
 import { getDestinations, getTrips } from "@/lib/catalogue";
-import { length, nextMonths, rupees } from "@/lib/format";
+import { nextMonths } from "@/lib/format";
 
 export const revalidate = 3600;
 const front = ["bali", "turkey", "vietnam", "himachal-pradesh", "tanzania"];
 const picks = ["best-of-bali", "turkey-istanbul-cappadocia", "spiti-expedition"];
+const chips = [
+  ["/trips?region=India", "Within India"], ["/trips?region=International", "Abroad"], ["/trips?length=short", "Up to 5 nights"],
+  ["/trips?budget=60000", "Under ₹60,000"], ["/group-trips", "Group trips"],
+];
 const steps = [
-  { title: "Tell us", text: "A place, a month, or just a feeling. Send it in a minute, without an account." },
-  { title: "We plan", text: "One of our team gets in touch, then shapes the route, stays and budget until it is right." },
-  { title: "You go", text: "Every stay and transfer is checked before you leave, and a person answers if plans change." },
+  { title: "Tell us the idea", text: "A place, a month, or just a feeling. Send it in a minute, without an account." },
+  { title: "We plan it with you", text: "One of our team gets in touch, then shapes the route, stays and budget until it is right." },
+  { title: "You go, we stay on call", text: "Every stay and transfer is checked before you leave, and a person answers if plans change." },
 ];
 
 export default async function Home() {
@@ -26,7 +31,7 @@ export default async function Home() {
         photo: <Photo id={p.photo} sizes="100vw" eager={i === 0} />,
         title: <Fit cap={26} phone={50}>{p.name}</Fit>,
       }))}>
-        <h1><span>Unforgettable journeys, quietly looked after.</span></h1>
+        <h1 className="sr">Luxpackers: trips across India and abroad</h1>
       </Stage>
 
       <form className="finder" action="/trips">
@@ -43,7 +48,7 @@ export default async function Home() {
       </form>
 
       <section className="section">
-        <div className="sectionhead wrap"><h2>Pick a place. Any place.</h2><Link className="link" href="/destinations">All {places.length} destinations</Link></div>
+        <div className="sectionhead wrap"><h2>Where we go</h2><Link className="link" href="/destinations">All {places.length} destinations</Link></div>
         <ul className="blinds">
           {places.map((p) => (
             <li key={p.slug}>
@@ -57,25 +62,15 @@ export default async function Home() {
         </ul>
       </section>
 
-      <section className="section">
-        <div className="sectionhead wrap"><h2>Three good places to start</h2><Link className="link" href="/trips">All {trips.length} trips</Link></div>
-        <div className="stack">
-          {by(trips, picks).map((t) => (
-            <article key={t.id}>
-              <Photo id={t.photo} sizes="(max-width: 900px) 100vw, 50vw" />
-              <div className="side">
-                <h3>{t.name}</h3>
-                <p>{t.route.join(" – ")}</p>
-                <p className="cost">{t.price_inr ? <><span>{length(t.nights)}, from</span>{rupees(t.price_inr)}</> : <><span>{length(t.nights)}</span>Ask us</>}</p>
-                <Link className="button" href={`/trips/${t.slug}`} prefetch={false} aria-label={`See ${t.name}`}>See this trip</Link>
-              </div>
-            </article>
-          ))}
-        </div>
+      <section className="section wrap">
+        <div className="sectionhead"><h2>Popular trips</h2><Link className="link" href="/trips">All {trips.length} trips</Link></div>
+        <nav className="chips" aria-label="Trips by type">{chips.map(([href, label]) => <Link key={href} href={href} prefetch={false}>{label}</Link>)}</nav>
+        <div className="trips">{by(trips, picks).map((t) => <TripCard key={t.id} trip={t} />)}</div>
       </section>
 
-      <section className="how wrap" aria-label="How it works">
-        <ol>{steps.map((s) => <li key={s.title}><h2><Fit cap={13}>{s.title}</Fit></h2><p>{s.text}</p></li>)}</ol>
+      <section className="how wrap">
+        <h2>How it works</h2>
+        <ol>{steps.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
       </section>
 
       <Wild />

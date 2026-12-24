@@ -15,10 +15,10 @@ const poppins = localFont({
   ],
 });
 
-const description = "Considered trips across India and abroad, planned day by day and looked after from the first call to the flight home.";
+const description = "Trips across India and abroad, planned day by day around your dates and budget.";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
-  title: { default: "Luxpackers | Unforgettable journeys", template: "%s | Luxpackers" },
+  title: { default: "Luxpackers | Trips across India and abroad", template: "%s | Luxpackers" },
   description,
   openGraph: { siteName: "Luxpackers", type: "website", locale: "en_IN", description, images: ["/photos/komodo-1280.webp"] },
 };
