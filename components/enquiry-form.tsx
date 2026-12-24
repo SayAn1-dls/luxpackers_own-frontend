@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { site } from "@/lib/site";
+import { Fit } from "./fit";
 import { loadMe } from "./viewer";
 
 type Kind = "trip" | "support" | "issue" | "internship";
@@ -10,7 +10,7 @@ type Props = {
   trip?: { slug: string; name: string }; messageLabel?: string; messageHint?: string; submit?: string;
 };
 type Errors = Record<string, string>;
-const base = ["name", "email", "phone", "trip", "destination", "travelMonth", "travellers", "message"];
+const base = ["name", "email", "trip", "destination", "travelMonth", "travellers", "message"];
 
 export function EnquiryForm({ kind, months = [], places = [], trips = [], trip, messageLabel = "What do you have in mind?", messageHint, submit = "Send enquiry" }: Props) {
   const form = useRef<HTMLFormElement>(null);
@@ -27,7 +27,7 @@ export function EnquiryForm({ kind, months = [], places = [], trips = [], trip, 
     };
     const q = new URLSearchParams(location.search);
     fill("trip", q.get("trip")); fill("destination", q.get("destination")); fill("travelMonth", q.get("month")); fill("travellers", q.get("people"));
-    loadMe().then((me) => { fill("name", me?.name); fill("email", me?.email); fill("phone", me?.phone); });
+    loadMe().then((me) => { fill("name", me?.name); fill("email", me?.email); });
   }, []);
   useEffect(() => { if (reference) done.current?.focus(); }, [reference]);
 
@@ -49,7 +49,7 @@ export function EnquiryForm({ kind, months = [], places = [], trips = [], trip, 
       const res = await fetch("/api/enquiries", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          clientKey: key.current, kind, name: value("name"), email: value("email"), phone: value("phone"),
+          clientKey: key.current, kind, name: value("name"), email: value("email"),
           trip: trip?.slug ?? value("trip"), destination: value("destination"), travelMonth: value("travelMonth"),
           ...(value("travellers") && { travellers: value("travellers") }),
           message: value("message"), details, consent: data.get("consent") === "on", website: value("website"),
@@ -69,8 +69,8 @@ export function EnquiryForm({ kind, months = [], places = [], trips = [], trip, 
   if (reference) {
     return (
       <div className="thanks" ref={done} tabIndex={-1} role="status">
-        <h2>Thank you. We have it.</h2>
-        <p>Your reference is <strong>{reference}</strong>. {kind === "trip" ? "A member of our team will contact you to talk through the plan." : "Our team will get back to you."}</p>
+        <h2><Fit cap={30} phone={44}>Got it</Fit></h2>
+        <p>Your reference is <strong>{reference}</strong>. {kind === "trip" ? "A person on our team will email you to talk through the plan." : "Our team will reply by email."}</p>
         <p><Link className="link" href="/trips">Keep browsing trips</Link></p>
       </div>
     );
@@ -90,25 +90,23 @@ export function EnquiryForm({ kind, months = [], places = [], trips = [], trip, 
     <form className="form" ref={form} onSubmit={send} noValidate>
       {field("name", "Full name", (p) => <input {...p} autoComplete="name" maxLength={120} required />)}
       {field("email", "Email", (p) => <input {...p} type="email" autoComplete="email" maxLength={254} required />)}
-      {field("phone", kind === "trip" ? "WhatsApp number" : "Phone (optional)", (p) => <input {...p} type="tel" autoComplete="tel" maxLength={24} required={kind === "trip"} />, true)}
       {kind === "trip" && field("travellers", "Travellers", (p) => <input {...p} type="number" min={1} max={99} inputMode="numeric" />)}
       {kind === "trip" && !trip && trips.length > 0 && field("trip", "Trip", (p) => (
         <select {...p}><option value="">Not decided yet</option>{trips.map((t) => <option key={t.slug} value={t.slug}>{t.name}</option>)}</select>))}
       {kind === "trip" && !trip && field("destination", "Where to?", (p) => (
         <select {...p}><option value="">Open to ideas</option>{places.map((x) => <option key={x}>{x}</option>)}</select>))}
       {kind === "trip" && field("travelMonth", "When?", (p) => (
-        <select {...p}><option value="">Flexible</option>{months.map((m) => <option key={m}>{m}</option>)}</select>), false)}
+        <select {...p}><option value="">Flexible</option>{months.map((m) => <option key={m}>{m}</option>)}</select>))}
       {(kind === "support" || kind === "issue") && field("subject", "Subject", (p) => <input {...p} maxLength={160} />)}
       {kind === "internship" && <Internship field={field} />}
       {field("message", messageLabel, (p) => <textarea {...p} maxLength={4000} placeholder={messageHint} required />, false)}
       <div className="hp" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div>
-        <label className="check"><input type="checkbox" name="consent" /> <span>You may contact me about this by email, phone or WhatsApp. See the <Link href="/privacy-policy">privacy policy</Link>.</span></label>
+        <label className="check"><input type="checkbox" name="consent" /> <span>You may contact me about this by email. See the <Link href="/privacy-policy">privacy policy</Link>.</span></label>
         {errors.consent && <p className="error">{errors.consent}</p>}
       </div>
       {errors.form && <p className="notice bad" role="alert">{errors.form}</p>}
       <div><button className="button" disabled={busy}>{busy ? "Sending…" : submit}</button></div>
-      {kind === "trip" && <p className="small quiet">Prefer to talk? Call <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>.</p>}
     </form>
   );
 }
@@ -132,7 +130,6 @@ function Internship({ field }: { field: FieldFn }) {
       {field("outdoor", "Comfortable with outdoor shoots and travel?", pick(["Yes", "No"]))}
       {field("reelIdea", "Your hook for a reel about a day in your city", (p) => <textarea {...p} maxLength={1200} />, false)}
       {field("availability", "College, job or anything that affects your availability", (p) => <input {...p} maxLength={300} />, false)}
-      {field("contactBy", "Best way to reach you", pick(["WhatsApp", "Email", "Phone call"]))}
       {field("heardFrom", "How did you hear about this?", pick(["Instagram", "Friend", "College group", "Other"]))}
     </>
   );

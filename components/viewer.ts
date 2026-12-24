@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-export type Me = { name: string; email: string; phone: string; admin: boolean; saved: number[] } | null;
+export type Me = { name: string; email: string; admin: boolean; saved: number[] } | null;
 
 let pending: Promise<Me> | undefined;
 const hinted = () => document.cookie.split("; ").includes("lp_signed_in=1");

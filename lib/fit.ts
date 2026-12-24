@@ -27,3 +27,11 @@ export function fit(text: string, cap: number, full = 99): { size: number; stret
   }
   return { size: round(full / previous.em), stretch: previous.stretch };
 }
+
+/** How far along the container (in %) the middle of letter `index` sits, for text laid out with `fit`. */
+export function share(text: string, index: number, { size, stretch }: { size: number; stretch: number }): number {
+  const upper = WIDTHS.findIndex(([s]) => s >= stretch), [s1, high] = WIDTHS[upper], [s0, low] = WIDTHS[Math.max(0, upper - 1)];
+  const part = s1 === s0 ? 1 : (stretch - s0) / (s1 - s0);
+  const at = (t: string) => ems(t, low) + (ems(t, high) - ems(t, low)) * part;
+  return Math.round((at(text.slice(0, index)) + at(text[index]) / 2) * size * 100) / 100;
+}

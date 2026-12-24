@@ -35,7 +35,6 @@ export default async function Account() {
         <section><h2>Your details</h2><p className="small quiet" style={{ marginBottom: 20 }}>{viewer.email}</p>
           <ActionForm action={updateProfile} submit="Save details">
             <div className="field"><label htmlFor="name">Full name</label><input id="name" name="name" defaultValue={viewer.full_name} autoComplete="name" maxLength={120} required /></div>
-            <div className="field"><label htmlFor="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" defaultValue={viewer.phone} autoComplete="tel" maxLength={24} /></div>
           </ActionForm>
         </section>
       </div>

@@ -36,14 +36,17 @@ try {
 
   const map = await (await get("/sitemap.xml")).text();
   const paths = [...map.matchAll(/<loc>[^<]*?:\d+([^<]*)<\/loc>/g)].map((m) => m[1] || "/").concat("/login", "/register", "/forgot-password", "/privacy-policy", "/terms-and-conditions", "/refund-policy", "/report-an-issue", "/photo-credits");
-  const links = new Set(), pictures = new Set(), broken = [];
+  const links = new Set(), pictures = new Set(), broken = [], numbers = [];
+  const owner = (process.env.WHATSAPP_OWNER_NUMBER ?? "").replace(/\D/g, "").slice(-10);
   await Promise.all(paths.map(async (p) => {
     const r = await get(p); if (r.status !== 200) return broken.push(`${p} ${r.status}`);
     const html = await r.text();
+    if (/tel:|wa\.me|\+91/.test(html) || (owner && html.replace(/[\s-]/g, "").includes(owner))) numbers.push(p);
     for (const [, h] of html.matchAll(/href="(\/[^"#?]*)/g)) if (!h.startsWith("/_next")) links.add(h);
     for (const [, s] of html.matchAll(/src="(\/(?:photos|brand)[^"]*)/g)) pictures.add(s);
   }));
   check(`all ${paths.length} public pages open`, broken.length === 0, broken);
+  check("no public page shows a phone number", numbers.length === 0, numbers);
   const dead = (await Promise.all([...links, ...pictures].map(async (l) => [l, (await get(l)).status]))).filter(([, s]) => s >= 400);
   check(`all ${links.size} links and ${pictures.size} pictures work`, dead.length === 0, dead);
   const [old, lost, home] = await Promise.all([get("/countries/bali/LXPBI-I02"), get("/no-such-page"), get("/")]);

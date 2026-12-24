@@ -20,12 +20,7 @@ export const enquirySchema = z
     consent: z.literal(true, { error: "Please agree so we can contact you." }),
     website: z.string().max(200).optional().default(""), // hidden field that only bots fill in
   })
-  .strict()
-  .refine((v) => v.kind !== "trip" || Boolean(v.phone), {
-    path: ["phone"], message: "Please add a number so we can reach you on WhatsApp.",
-    // Checked even when other fields are wrong, so every problem is shown at once.
-    when: ({ value }) => typeof value === "object" && value !== null,
-  });
+  .strict();
 
 export type Enquiry = z.infer<typeof enquirySchema>;
 

@@ -11,10 +11,11 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
+        <p>Questions? Write to us.</p>
+        <div className="mailto"><a href={`mailto:${site.email}`}>{site.email}</a></div>
         <div className="cols">
           <div>
             <img src="/brand/logo-light.png" width={480} height={204} alt="Luxpackers" loading="lazy" />
-            <p style={{ marginTop: 20 }}><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></p>
           </div>
           {groups.map((g) => (
             <div key={g.title}>

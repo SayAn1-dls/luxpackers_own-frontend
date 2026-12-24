@@ -14,7 +14,7 @@ const good = { clientKey: "3f0f7c1e-6d0f-4c39-9d8a-2f6f6f6f6f6f", kind: "trip", 
 describe("enquiry rules", () => {
   it("accepts a normal enquiry", () => expect(enquirySchema.safeParse(good).success).toBe(true));
   it.each([
-    ["email", { email: "nope" }], ["phone", { phone: "" }], ["phone", { phone: "call me" }], ["name", { name: "A" }],
+    ["email", { email: "nope" }], ["phone", { phone: "call me" }], ["name", { name: "A" }],
     ["message", { message: "hi" }], ["consent", { consent: false }], ["travellers", { travellers: 0 }], ["name", { name: "Asha\nBcc: x" }],
   ])("rejects a bad %s", (field, change) => {
     const result = enquirySchema.safeParse({ ...good, ...change });
@@ -24,10 +24,10 @@ describe("enquiry rules", () => {
   it("reports every problem at once", () => {
     const result = enquirySchema.safeParse({ ...good, name: "", email: "", phone: "", message: "", consent: false });
     expect(result.success).toBe(false);
-    if (!result.success) expect(Object.keys(fieldErrors(result.error)).sort()).toEqual(["consent", "email", "message", "name", "phone"]);
+    if (!result.success) expect(Object.keys(fieldErrors(result.error)).sort()).toEqual(["consent", "email", "message", "name"]);
   });
   it("refuses fields we did not ask for", () => expect(enquirySchema.safeParse({ ...good, status: "won" }).success).toBe(false));
-  it("does not require a phone for support", () => expect(enquirySchema.safeParse({ ...good, kind: "support", phone: "" }).success).toBe(true));
+  it("never needs a phone number", () => expect(enquirySchema.safeParse({ ...good, phone: undefined }).success).toBe(true));
 });
 
 describe("return address after sign-in", () => {

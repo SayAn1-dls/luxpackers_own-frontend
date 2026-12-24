@@ -12,7 +12,7 @@ export async function GET() {
   }
   return NextResponse.json(
     viewer
-      ? { name: viewer.full_name, email: viewer.email, phone: viewer.phone, admin: viewer.role === "admin", saved }
+      ? { name: viewer.full_name, email: viewer.email, admin: viewer.role === "admin", saved }
       : null,
     { headers: { "Cache-Control": "private, no-store" } },
   );

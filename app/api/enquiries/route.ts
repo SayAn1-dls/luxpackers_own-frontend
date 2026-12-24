@@ -32,7 +32,7 @@ export async function POST(request: Request) {
 
   if (error) {
     if (error.message.includes("rate_limited")) {
-      return NextResponse.json({ error: "You have sent several enquiries this hour. Please call or WhatsApp us instead." }, { status: 429 });
+      return NextResponse.json({ error: "You have sent several enquiries this hour. Please email us instead." }, { status: 429 });
     }
     console.error("enquiry not saved", error.code, error.message);
     return NextResponse.json({ error: "We could not save your enquiry. Please try again in a minute." }, { status: 503 });

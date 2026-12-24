@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Fit } from "@/components/fit";
 import { Photo } from "@/components/photo";
 import { Stage } from "@/components/stage";
+import { Wild } from "@/components/wild";
 import { stories } from "@/content/stories";
 import { getDestinations, getTrips } from "@/lib/catalogue";
 import { length, nextMonths, rupees } from "@/lib/format";
@@ -76,6 +77,8 @@ export default async function Home() {
       <section className="how wrap" aria-label="How it works">
         <ol>{steps.map((s) => <li key={s.title}><h2><Fit cap={13}>{s.title}</Fit></h2><p>{s.text}</p></li>)}</ol>
       </section>
+
+      <Wild />
 
       <section className="voices">
         <div className="wrap">

@@ -108,8 +108,7 @@ export async function updateProfile(_: FormState, form: FormData): Promise<FormS
   if (!viewer) redirect("/login?next=/account");
   const parsed = z.object({
     full_name: z.string().trim().min(2, "Please tell us your name.").max(120),
-    phone: z.string().trim().regex(/^(\+?[\d\s()-]{7,24})?$/, "Please enter a valid phone number."),
-  }).safeParse({ full_name: text(form, "name"), phone: text(form, "phone") });
+  }).safeParse({ full_name: text(form, "name") });
   if (!parsed.success) return { error: first(parsed.error) };
   const { error } = await (await userDb()).from("profiles").update(parsed.data).eq("id", viewer.id);
   if (error) return { error: "We could not save that. Please try again." };
