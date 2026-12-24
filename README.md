@@ -62,8 +62,11 @@ While the template waits for approval, `WHATSAPP_PLAIN_TEXT=on` sends ordinary m
 
 ## Connect Google sign-in
 
-1. In Google Cloud, create an OAuth client of type Web application. Add `https://<project-ref>.supabase.co/auth/v1/callback` as an authorised redirect address.
-2. In Supabase, open Authentication, Sign In / Providers, Google, and paste the client ID and secret there.
+1. In Google Cloud, create an OAuth client of type Web application. Add `<SITE_URL>/auth/google` as an authorised redirect address, for example `http://localhost:3000/auth/google`.
+2. In Supabase, open Authentication, Sign In / Providers, Google. Switch it on and paste the client ID. Leave the secret empty: the site uses signed ID tokens, which do not need one.
+3. Set `GOOGLE_CLIENT_ID` to the same ID.
+4. While the Google app is in testing, only its listed test users can sign in. Publish it before launch.
+
 The Google button appears on the sign-in page within a minute or two of switching it on.
 
 ## Tests

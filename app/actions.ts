@@ -1,6 +1,5 @@
 "use server";
 
-import { googleReady } from "@/lib/google";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -58,20 +57,6 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
   if (!data.session) return { done: "Check your inbox. We have sent a link to confirm your email." };
   await setHint(true);
   redirect(next);
-}
-
-export async function signInWithGoogle(form: FormData) {
-  const next = safeNext(text(form, "next"));
-  if (!(await googleReady())) redirect("/login?problem=google");
-  const { data, error } = await (await visitorAuth()).signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo: `${env.siteUrl}/auth/callback?next=${encodeURIComponent(next)}`,
-      queryParams: { prompt: "select_account" },
-    },
-  });
-  if (error || !data.url) redirect("/login?problem=google");
-  redirect(data.url);
 }
 
 export async function signOut() {

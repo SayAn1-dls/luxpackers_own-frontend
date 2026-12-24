@@ -1,6 +1,6 @@
 // Runs the built site on its own port with a stand-in for WhatsApp and walks through it as real visitors would.
 import { spawn } from "node:child_process";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 import { address, admin, check, cleanUp, finish, person, setAsideRealAlerts } from "./test-helpers.mjs";
 
@@ -109,5 +109,15 @@ try {
   check("saved trips and enquiries show in the account", s1.status === 200 && s2.status === 401 && account.includes("Best of Bali") && account.includes(mineRef), [s1.status, s2.status]);
   const callback = await get("/auth/callback?code=forged&next=https://evil.example");
   check("a forged sign-in link goes nowhere", callback.headers.get("location") === `${site}/login?problem=link`, callback.headers.get("location"));
+  if (process.env.GOOGLE_CLIENT_ID) {
+    const [start, login] = await Promise.all([get("/auth/google/start?next=https://evil.example"), get("/login").then((r) => r.text())]);
+    const to = new URL(start.headers.get("location")), cookie = start.headers.get("set-cookie") ?? "";
+    const kept = JSON.parse(decodeURIComponent(cookie.match(/lp_google=([^;]+)/)?.[1] ?? "null"));
+    check("the Google button comes first and opens Google", login.indexOf("/auth/google/start") > 0 && login.indexOf("/auth/google/start") < login.indexOf('name="email"') && to.host === "accounts.google.com" && to.searchParams.get("redirect_uri") === `${site}/auth/google`, to.host);
+    check("Google gets only a hash of the one-time code", to.searchParams.get("nonce") === createHash("sha256").update(kept.nonce).digest("hex") && /HttpOnly/i.test(cookie) && kept.next === "/account");
+    const jar = cookie.split(";")[0], finish = "/auth/google/finish";
+    const tries = await Promise.all([post(finish, { token: "a.b.c" }, { cookie: jar }), post(finish, { token: "a.b.c" }), post(finish, { token: "a.b.c" }, { cookie: jar, origin: "https://evil.example" })]);
+    check("forged Google answers are refused", tries.map((r) => r.status).join() === "401,400,403" && !tries.some((r) => /sb-/.test(r.headers.get("set-cookie") ?? "")), tries.map((r) => r.status));
+  }
 } catch (e) { check("test run finished", false, e.stack); } finally { server.kill(); mock.close(); await cleanUp(); await putBack(); }
 finish();

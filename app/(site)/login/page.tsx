@@ -10,7 +10,7 @@ import { getViewer } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Sign in", robots: { index: false } };
 const problems: Record<string, string> = {
-  google: "Google sign-in is not connected yet. Please use your email for now.",
+  google: "Google sign-in did not finish. Please try again, or use your email.",
   link: "That sign-in link did not work or has expired. Please try again.",
 };
 

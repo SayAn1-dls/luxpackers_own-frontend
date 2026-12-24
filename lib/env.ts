@@ -21,6 +21,10 @@ export const env = {
   get supabaseSecretKey() {
     return required("SUPABASE_SECRET_KEY");
   },
+  /** Public by design: Google shows it in the address of its own sign-in page. */
+  get googleClientId() {
+    return process.env.GOOGLE_CLIENT_ID || "";
+  },
   get ipHashSecret() {
     return required("IP_HASH_SECRET");
   },
