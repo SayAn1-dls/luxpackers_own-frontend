@@ -1,5 +1,6 @@
 "use server";
 
+import { googleReady } from "@/lib/google";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -61,7 +62,7 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
 
 export async function signInWithGoogle(form: FormData) {
   const next = safeNext(text(form, "next"));
-  if (!env.googleReady) redirect("/login?problem=google");
+  if (!(await googleReady())) redirect("/login?problem=google");
   const { data, error } = await (await visitorAuth()).signInWithOAuth({
     provider: "google",
     options: {

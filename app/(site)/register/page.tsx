@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { signUp } from "@/app/actions";
 import { ActionForm } from "@/components/action-form";
 import { GoogleButton } from "@/components/google-button";
-import { env } from "@/lib/env";
+import { googleReady } from "@/lib/google";
 import { safeNext } from "@/lib/safe-next";
 import { getViewer } from "@/lib/session";
 
@@ -13,10 +13,11 @@ export const metadata: Metadata = { title: "Create an account", robots: { index:
 export default async function Register({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const next = safeNext((await searchParams).next);
   if (await getViewer()) redirect(next);
+  const google = await googleReady();
   return (
     <div className="auth">
       <h1>Create an account</h1><p>Save trips and follow your enquiries. You do not need one to contact us.</p>
-      {env.googleReady && <><GoogleButton next={next} /><p className="or">or use your email</p></>}
+      {google && <><GoogleButton next={next} /><p className="or">or use your email</p></>}
       <ActionForm action={signUp} submit="Create account">
         <input type="hidden" name="next" value={next} />
         <div className="field"><label htmlFor="name">Full name</label><input id="name" name="name" autoComplete="name" maxLength={120} required /></div>

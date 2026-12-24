@@ -58,11 +58,13 @@ Open the inbox to reply.
 
 Then set `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` and `WHATSAPP_OWNER_NUMBER`.
 
+While the template waits for approval, `WHATSAPP_PLAIN_TEXT=on` sends ordinary messages instead. WhatsApp delivers those only within 24 hours of the owner's last message to the alert number.
+
 ## Connect Google sign-in
 
 1. In Google Cloud, create an OAuth client of type Web application. Add `https://<project-ref>.supabase.co/auth/v1/callback` as an authorised redirect address.
 2. In Supabase, open Authentication, Sign In / Providers, Google, and paste the client ID and secret there.
-3. Set `GOOGLE_SIGN_IN=on`.
+The Google button appears on the sign-in page within a minute or two of switching it on.
 
 ## Tests
 

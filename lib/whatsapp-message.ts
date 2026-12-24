@@ -20,3 +20,8 @@ export function templateValues(a: Alert): string[] {
     clean(a.message, 500),
   ];
 }
+
+export function plainMessage(a: Alert): string {
+  const [reference, name, email, , trip, message] = templateValues(a);
+  return `New Luxpackers enquiry ${reference}\n\nName: ${name}\nEmail: ${email}\nTrip: ${trip}\n\n${message}`;
+}

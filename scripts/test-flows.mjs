@@ -2,21 +2,22 @@
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
-import { address, admin, check, cleanUp, finish, person } from "./test-helpers.mjs";
+import { address, admin, check, cleanUp, finish, person, setAsideRealAlerts } from "./test-helpers.mjs";
 
 const PORT = 3100, MOCK = 3199, site = `http://localhost:${PORT}`;
 const messages = [];
-let refuse = false;
+let refuse = false, unapproved = false;
 const mock = createServer((req, res) => {
   let body = "";
   req.on("data", (c) => (body += c)).on("end", () => {
     if (refuse) { res.writeHead(500, { "Content-Type": "application/json" }); return res.end('{"error":{"message":"busy"}}'); }
+    if (unapproved && JSON.parse(body).type === "template") { res.writeHead(404, { "Content-Type": "application/json" }); return res.end('{"error":{"message":"no such template","code":132001}}'); }
     messages.push({ auth: req.headers.authorization, body: JSON.parse(body) });
     res.writeHead(200, { "Content-Type": "application/json" }).end('{"messages":[{"id":"x"}]}');
   });
 }).listen(MOCK);
 const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(PORT)], {
-  env: { ...process.env, SITE_URL: site, WHATSAPP_API_BASE: `http://localhost:${MOCK}`, WHATSAPP_TOKEN: "test-token", WHATSAPP_PHONE_NUMBER_ID: "1", WHATSAPP_OWNER_NUMBER: "+910000000000" },
+  env: { ...process.env, SITE_URL: site, WHATSAPP_API_BASE: `http://localhost:${MOCK}`, WHATSAPP_TOKEN: "test-token", WHATSAPP_PHONE_NUMBER_ID: "1", WHATSAPP_OWNER_NUMBER: "+910000000000", WHATSAPP_PLAIN_TEXT: "on" },
   stdio: ["ignore", "ignore", "inherit"],
 });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -30,6 +31,7 @@ const post = (path, body, { cookie, origin = site, from = ip() } = {}) => fetch(
 const form = (who, more = {}) => ({ clientKey: randomUUID(), kind: "trip", name: "Test Visitor", email: address(who), phone: "+91 90000 00000", trip: "best-of-bali", message: "A test enquiry\nwith two lines", consent: true, ...more });
 const deskOf = async (reference) => (await admin.from("enquiries").select("user_id, trip:trips(slug), desk:enquiry_desk(alert_status,alert_error)").eq("reference", reference).single()).data;
 
+const putBack = await setAsideRealAlerts();
 try {
   if (!(await until(() => fetch(site).then((r) => r.ok, () => false), 25000))) throw new Error("The site did not start. Run `npm run build` first.");
   const [customer, boss] = await Promise.all([person("customer"), person("boss", "admin")]);
@@ -65,6 +67,11 @@ try {
   const mine = await post("/api/enquiries", form("customer", { trip: "", destination: "Oman" }), { cookie: customer.cookie() });
   const mineRef = (await mine.json()).reference;
   check("a signed-in enquiry belongs to that account", (await deskOf(mineRef)).user_id === customer.id);
+
+  unapproved = true;
+  await post("/api/enquiries", form("early"));
+  check("before the template is approved, the alert goes as a plain message", await until(() => messages.some((m) => m.body.type === "text" && m.body.text.body.includes("Test Visitor") && m.body.text.body.includes(address("early")))));
+  unapproved = false;
 
   refuse = true;
   const during = await post("/api/enquiries", form("outage"));
@@ -102,5 +109,5 @@ try {
   check("saved trips and enquiries show in the account", s1.status === 200 && s2.status === 401 && account.includes("Best of Bali") && account.includes(mineRef), [s1.status, s2.status]);
   const callback = await get("/auth/callback?code=forged&next=https://evil.example");
   check("a forged sign-in link goes nowhere", callback.headers.get("location") === `${site}/login?problem=link`, callback.headers.get("location"));
-} catch (e) { check("test run finished", false, e.stack); } finally { await cleanUp(); server.kill(); mock.close(); }
+} catch (e) { check("test run finished", false, e.stack); } finally { server.kill(); mock.close(); await cleanUp(); await putBack(); }
 finish();

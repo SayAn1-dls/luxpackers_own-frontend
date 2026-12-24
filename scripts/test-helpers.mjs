@@ -34,3 +34,13 @@ export async function cleanUp() {
   if (error) console.error("clean-up:", error.message);
   for (const id of made) { const r = await admin.auth.admin.deleteUser(id); if (r.error) console.error("clean-up:", r.error.message); }
 }
+
+/** Moves real waiting alerts out of reach while a test runs. They come due by themselves in ten minutes if it crashes. */
+export async function setAsideRealAlerts() {
+  const { data, error } = await admin.from("enquiry_desk").select("enquiry_id, alert_next_at").eq("alert_status", "waiting");
+  if (error) throw error;
+  const move = (row, at) => admin.from("enquiry_desk").update({ alert_next_at: at }).eq("enquiry_id", row.enquiry_id).then((r) => { if (r.error) throw r.error; });
+  const later = new Date(Date.now() + 600_000).toISOString();
+  await Promise.all(data.map((row) => move(row, later)));
+  return () => Promise.all(data.map((row) => move(row, row.alert_next_at)));
+}

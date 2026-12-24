@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Fit } from "@/components/fit";
 import { Mosaic } from "@/components/mosaic";
 import { Photo } from "@/components/photo";
 import { TripCard } from "@/components/trip-card";
@@ -26,7 +25,7 @@ export default async function DestinationPage({ params }: Props) {
     <>
     <header className="cover">
       <Photo id={place.photo} sizes="100vw" eager />
-      <div className="wrap"><p className="crumbs"><Link href="/destinations">Destinations</Link></p><h1><Fit cap={26} phone={50}>{place.name}</Fit></h1></div>
+      <div className="wrap"><p className="crumbs"><Link href="/destinations">Destinations</Link></p><h1>{place.name}</h1></div>
     </header>
     <div className="wrap">
       <p className="opener">{place.summary}</p>

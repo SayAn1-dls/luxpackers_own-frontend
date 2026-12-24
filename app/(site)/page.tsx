@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Fit } from "@/components/fit";
+import { PlaceCard } from "@/components/place-card";
 import { Photo } from "@/components/photo";
 import { Stage } from "@/components/stage";
 import { TripCard } from "@/components/trip-card";
@@ -10,6 +11,7 @@ import { nextMonths } from "@/lib/format";
 
 export const revalidate = 3600;
 const front = ["bali", "turkey", "vietnam", "himachal-pradesh", "tanzania"];
+const popular = [...front, "dubai", "thailand", "sikkim"];
 const picks = ["best-of-bali", "turkey-istanbul-cappadocia", "spiti-expedition"];
 const chips = [
   ["/trips?region=India", "Within India"], ["/trips?region=International", "Abroad"], ["/trips?length=short", "Up to 5 nights"],
@@ -47,19 +49,9 @@ export default async function Home() {
         <button className="button">Find trips</button>
       </form>
 
-      <section className="section">
-        <div className="sectionhead wrap"><h2>Where we go</h2><Link className="link" href="/destinations">All {places.length} destinations</Link></div>
-        <ul className="blinds">
-          {places.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/destinations/${p.slug}`} prefetch={false} aria-label={p.name}>
-                <Photo id={p.photo} sizes="(max-width: 900px) 100vw, 50vw" alt="" />
-                <span className="thin">{p.name}</span>
-                <span className="open"><Fit cap={27} phone={24}>{p.name}</Fit><span className="line">{p.summary}</span></span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <section className="section wrap">
+        <div className="sectionhead"><h2>Where we go</h2><Link className="link" href="/destinations">All {places.length} destinations</Link></div>
+        <div className="places">{by(places, popular).map((p) => <PlaceCard key={p.slug} place={p} trips={trips} />)}</div>
       </section>
 
       <section className="section wrap">

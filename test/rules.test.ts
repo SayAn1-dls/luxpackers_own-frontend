@@ -3,7 +3,7 @@ import { clientIp } from "@/lib/client-ip";
 import { enquirySchema, fieldErrors } from "@/lib/enquiry";
 import { nextMonths, price } from "@/lib/format";
 import { safeNext } from "@/lib/safe-next";
-import { templateValues } from "@/lib/whatsapp-message";
+import { plainMessage, templateValues } from "@/lib/whatsapp-message";
 import { destinations, trips } from "@/content/catalogue.mjs";
 import { experiences } from "@/content/experiences";
 import { stories } from "@/content/stories";
@@ -45,6 +45,11 @@ describe("visitor address", () => {
 });
 
 describe("WhatsApp alert", () => {
+  it("puts the name, email and query in a plain message", () => {
+    const text = plainMessage({ enquiry_id: "1", reference: "LX-1", kind: "trip", name: "Asha", email: "a@example.com", phone: "", destination: "Oman", trip: "", message: "Two of us", attempts: 1 });
+    for (const part of ["LX-1", "Asha", "a@example.com", "Oman", "Two of us"]) expect(text).toContain(part);
+  });
+
   it("fills all six blanks without line breaks or empties", () => {
     const values = templateValues({ enquiry_id: "1", reference: "LX-1", kind: "trip", name: "Asha", email: "a@b.co", phone: "", destination: "", trip: "Best of Bali", message: "Line one\n\nline   two\t" + "x".repeat(900), attempts: 1 });
     expect(values).toHaveLength(6);

@@ -65,7 +65,7 @@ email_sent = 60
 sign_in_sign_ups = 60
 
 [auth.external.google]
-# Turn on together with GOOGLE_SIGN_IN=on once the Google client exists.
+# Turn on once the Google client exists.
 enabled = false
 client_id = "env(GOOGLE_CLIENT_ID)"
 secret = "env(GOOGLE_CLIENT_SECRET)"

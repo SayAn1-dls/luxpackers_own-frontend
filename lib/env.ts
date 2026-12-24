@@ -27,9 +27,6 @@ export const env = {
   get cronSecret() {
     return process.env.CRON_SECRET || "";
   },
-  get googleReady() {
-    return process.env.GOOGLE_SIGN_IN === "on";
-  },
   get whatsapp() {
     const token = process.env.WHATSAPP_TOKEN;
     const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
@@ -41,6 +38,7 @@ export const env = {
       to: to.replace(/\D/g, ""),
       template: process.env.WHATSAPP_TEMPLATE || "new_enquiry",
       language: process.env.WHATSAPP_TEMPLATE_LANGUAGE || "en",
+      plainText: process.env.WHATSAPP_PLAIN_TEXT === "on",
       apiBase: process.env.WHATSAPP_API_BASE || "https://graph.facebook.com/v23.0",
     };
   },
