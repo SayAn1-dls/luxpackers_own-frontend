@@ -5,6 +5,10 @@ import { cookies, headers } from "next/headers";
 import { clientIp } from "./client-ip";
 import { env } from "./env";
 
+/** A slow or unreachable database must not keep a visitor waiting until the browser gives up. */
+const quickFetch: typeof fetch = (input, init) =>
+  fetch(input, { ...init, signal: AbortSignal.any([AbortSignal.timeout(8000), ...(init?.signal ? [init.signal] : [])]) });
+
 const stateless = { auth: { persistSession: false, autoRefreshToken: false } };
 
 /** Published catalogue only. Used while building pages, so it never reads cookies. */
@@ -14,13 +18,13 @@ export function publicDb() {
 
 /** Skips the access rules. Only for storing enquiries and sending alerts. */
 export function serviceDb() {
-  return createClient(env.supabaseUrl, env.supabaseSecretKey, stateless);
+  return createClient(env.supabaseUrl, env.supabaseSecretKey, { ...stateless, global: { fetch: quickFetch } });
 }
 
 async function withCookies(key: string, extraHeaders: Record<string, string> = {}) {
   const jar = await cookies();
   return createServerClient(env.supabaseUrl, key, {
-    global: { headers: extraHeaders },
+    global: { headers: extraHeaders, fetch: quickFetch },
     cookieOptions: { httpOnly: true, secure: env.siteUrl.startsWith("https"), sameSite: "lax", path: "/" },
     cookies: {
       getAll: () => jar.getAll(),

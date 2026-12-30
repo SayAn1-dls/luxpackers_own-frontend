@@ -40,6 +40,8 @@ The inbox is at `/admin`.
 - **Public pages are built ahead of time** and refreshed hourly, so ordinary browsing does not touch the database.
 - **The browser never talks to Supabase.** All keys stay on the server, and sessions are kept in cookies that page scripts cannot read.
 - **The database has its own rules** (row level security). A customer can only read their own enquiries, even with a valid key.
+- **The trip questions live in one place.** `lib/trip-brief.ts` holds them, and the WhatsApp message, the inbox and the customer's account all read from it. The form fields are in `components/enquiry-form.tsx` and their rules in `lib/enquiry.ts`.
+- **`/api/health` answers 200 when the site can reach its database**, 503 when it cannot. Point an uptime monitor at it.
 - **An enquiry is saved first, then WhatsApp is told.** If WhatsApp is down the alert waits and is retried. Pressing Send twice creates one enquiry.
 
 ## Connect WhatsApp

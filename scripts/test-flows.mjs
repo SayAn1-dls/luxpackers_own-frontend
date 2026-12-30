@@ -6,10 +6,11 @@ import { address, admin, check, cleanUp, finish, person, setAsideRealAlerts } fr
 
 const PORT = 3100, MOCK = 3199, site = `http://localhost:${PORT}`;
 const messages = [];
-let refuse = false, unapproved = false;
+let refuse = false, unapproved = false, expired = false;
 const mock = createServer((req, res) => {
   let body = "";
   req.on("data", (c) => (body += c)).on("end", () => {
+    if (expired) { res.writeHead(401, { "Content-Type": "application/json" }); return res.end('{"error":{"message":"Authentication Error","code":190}}'); }
     if (refuse) { res.writeHead(500, { "Content-Type": "application/json" }); return res.end('{"error":{"message":"busy"}}'); }
     if (unapproved && JSON.parse(body).type === "template") { res.writeHead(404, { "Content-Type": "application/json" }); return res.end('{"error":{"message":"no such template","code":132001}}'); }
     messages.push({ auth: req.headers.authorization, body: JSON.parse(body) });
@@ -28,7 +29,7 @@ const post = (path, body, { cookie, origin = site, from = ip() } = {}) => fetch(
   method: "POST", body: typeof body === "string" ? body : JSON.stringify(body),
   headers: { "Content-Type": "application/json", ...(origin && { origin }), ...(cookie && { cookie }), "x-forwarded-for": from },
 });
-const form = (who, more = {}) => ({ clientKey: randomUUID(), kind: "trip", name: "Test Visitor", email: address(who), phone: "+91 90000 00000", trip: "best-of-bali", message: "A test enquiry\nwith two lines", consent: true, ...more });
+const form = (who, more = {}) => ({ clientKey: randomUUID(), kind: "trip", name: "Test Visitor", email: address(who), phone: "+91 90000 00000", trip: "best-of-bali", travellers: 2, details: { tripType: "Couple", days: "6", occasion: "Anniversary", budget: "1,20,000", departureCity: "Kolkata", arrivalCity: "Denpasar" }, message: "A test enquiry\nwith two lines", consent: true, ...more });
 const deskOf = async (reference) => (await admin.from("enquiries").select("user_id, trip:trips(slug), desk:enquiry_desk(alert_status,alert_error)").eq("reference", reference).single()).data;
 
 const putBack = await setAsideRealAlerts();
@@ -61,7 +62,7 @@ try {
   check("a guest can send an enquiry", guest.status === 201 && /^LX-[0-9A-F]{8}$/.test(reference), guest.status);
   check("the owner gets a WhatsApp alert", await until(() => messages.length === 1), messages.length);
   const values = messages[0]?.body.template.components[0].parameters.map((x) => x.text) ?? [];
-  check("the alert has name, email, number, trip and message", values[1] === "Test Visitor" && values[2] === address("guest") && values[3].includes("90000") && values[4] === "Best of Bali" && values[5] === "A test enquiry with two lines", values);
+  check("the alert has name, email, number, trip and message", values[1] === "Test Visitor" && values[2] === address("guest") && values[3].includes("90000") && values[4] === "Best of Bali" && ["How many pax: 2", "No. of days: 6", "Trip type: Couple", "Special event: Anniversary", "₹1,20,000 per person", "From Kolkata, arriving Denpasar", "Notes: A test enquiry with two lines"].every((x) => values[5].includes(x)), values);
   check("the alert is marked sent", await until(async () => (await deskOf(reference)).desk.alert_status === "sent"));
 
   const mine = await post("/api/enquiries", form("customer", { trip: "", destination: "Oman" }), { cookie: customer.cookie() });
@@ -70,7 +71,7 @@ try {
 
   unapproved = true;
   await post("/api/enquiries", form("early"));
-  check("before the template is approved, the alert goes as a plain message", await until(() => messages.some((m) => m.body.type === "text" && m.body.text.body.includes("Test Visitor") && m.body.text.body.includes(address("early")))));
+  check("before the template is approved, the alert goes as a plain message", await until(() => messages.some((m) => m.body.type === "text" && m.body.text.body.includes("Test Visitor") && m.body.text.body.includes(address("early")) && m.body.text.body.includes("• Trip type: Couple"))));
   unapproved = false;
 
   refuse = true;
@@ -83,6 +84,18 @@ try {
   const [noKey, cron] = [await get("/api/cron/alerts"), await get("/api/cron/alerts", "", { headers: { authorization: `Bearer ${process.env.CRON_SECRET}` } })];
   check("the retry job needs its key", noKey.status === 401 && cron.status === 200, [noKey.status, cron.status]);
   check("the retry job delivers it", (await deskOf(outageRef)).desk.alert_status === "sent");
+
+  const lastTry = async (who) => {
+    const { reference: ref } = await (await post("/api/enquiries", form(who))).json();
+    await until(async () => (await deskOf(ref)).desk.alert_error);
+    const { id } = (await admin.from("enquiries").select("id").eq("reference", ref).single()).data;
+    await admin.from("enquiry_desk").update({ alert_attempts: 7, alert_next_at: new Date(0).toISOString() }).eq("enquiry_id", id);
+    await get("/api/cron/alerts", "", { headers: { authorization: `Bearer ${process.env.CRON_SECRET}` } });
+    return (await deskOf(ref)).desk.alert_status;
+  };
+  expired = true; const kept = await lastTry("expired"); expired = false;
+  refuse = true; const dropped = await lastTry("dropped"); refuse = false;
+  check("an expired WhatsApp key never uses up an alert, other failures stop after eight", kept === "waiting" && dropped === "failed", [kept, dropped]);
 
   const same = form("double");
   const pair = await Promise.all([post("/api/enquiries", same, { from: "203.0.113.9" }), post("/api/enquiries", same, { from: "203.0.113.9" })]).then((l) => Promise.all(l.map((r) => r.json())));
@@ -100,7 +113,11 @@ try {
   const hidden = await a3.text();
   check("customers cannot open the inbox", !hidden.includes("Reply on WhatsApp") && !hidden.includes(address("guest")) && a3.status === 404, a3.status);
   const inbox = await a4.text();
-  check("the owner sees enquiries in the inbox", a4.status === 200 && inbox.includes(address("guest")) && inbox.includes("Reply on WhatsApp"), a4.status);
+  check("the owner sees enquiries in the inbox", a4.status === 200 && inbox.includes(address("guest")) && inbox.includes("Reply on WhatsApp") && inbox.includes("Expected budget (land part, without flights)"), a4.status);
+  const support = await post("/api/enquiries", form("support", { kind: "support", trip: "", travellers: undefined, details: { subject: "Login" } }));
+  check("the support form still works", support.status === 201, support.status);
+  const health = await get("/api/health");
+  check("the health check reaches the database", health.status === 200 && (await health.json()).ok === true, health.status);
   check("private pages are never cached", /no-store/.test(a4.headers.get("cache-control") ?? ""), a4.headers.get("cache-control"));
   check("the header knows who is signed in", (await me.json())?.email === customer.email && (await meOut.json()) === null);
   const tripId = (await admin.from("trips").select("id").eq("slug", "best-of-bali").single()).data.id;

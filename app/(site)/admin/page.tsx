@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { after } from "next/server";
 import { retryAlerts, signOut, updateEnquiry } from "@/app/actions";
 import { ActionForm } from "@/components/action-form";
 import { env } from "@/lib/env";
 import { requireAdmin } from "@/lib/session";
 import { userDb } from "@/lib/supabase";
+import { hasBrief, tripBrief } from "@/lib/trip-brief";
+import { deliverAlerts } from "@/lib/whatsapp";
 
 export const metadata = { title: "Enquiry inbox", robots: { index: false } };
 const statuses = [["new", "New"], ["contacted", "Contacted"], ["planning", "Planning"], ["won", "Booked"], ["closed", "Closed"]] as const;
@@ -21,6 +24,7 @@ const chat = (phone: string) => { const d = phone.replace(/\D/g, "").replace(/^0
 
 export default async function Admin({ searchParams }: { searchParams: Promise<{ status?: string; page?: string }> }) {
   await requireAdmin();
+  after(() => deliverAlerts().catch((e) => console.error("alerts", e))); // opening the inbox also retries alerts that are due
   const query = await searchParams;
   const status = statuses.find(([s]) => s === query.status)?.[0];
   const page = Math.max(1, Math.min(1000, Number.parseInt(query.page ?? "1", 10) || 1));
@@ -40,7 +44,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
       <nav className="tabs" aria-label="Filter by status">
         <Link href="/admin" aria-current={!status ? "page" : undefined}>All</Link>
         {statuses.map(([s, label]) => <Link key={s} href={`/admin?status=${s}`} aria-current={status === s ? "page" : undefined}>{label}</Link>)}
-        {env.whatsapp && <form action={retryAlerts}><button className="textbutton">Send waiting alerts</button></form>}
+        {env.whatsapp && <form action={retryAlerts}><button className="textbutton">Send unsent alerts</button></form>}
       </nav>
       {rows.length === 0 && <div className="empty"><h2>No enquiries here</h2><p>New ones appear as soon as they are sent.</p></div>}
       {rows.map((e) => (
@@ -52,9 +56,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
               <dl>
                 <div><dt>Reference</dt><dd>{e.reference}</dd></div><div><dt>Type</dt><dd>{kinds[e.kind]}</dd></div>
                 {e.phone && <div><dt>Phone</dt><dd>{e.phone}</dd></div>}
-                {e.travel_month && <div><dt>When</dt><dd>{e.travel_month}</dd></div>}
-                {e.travellers && <div><dt>Travellers</dt><dd>{e.travellers}</dd></div>}
-                {Object.entries(e.details).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                {(hasBrief(e.kind, e.details) ? tripBrief(e) : [
+                  ...(e.travel_month ? [["When", e.travel_month]] : []), ...(e.travellers ? [["Travellers", String(e.travellers)]] : []), ...Object.entries(e.details),
+                ]).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
                 <div><dt>Account</dt><dd>{e.user_id ? "Signed in when sending" : "Guest"}</dd></div>
                 <div><dt>WhatsApp alert</dt><dd>{e.desk?.alert_status}{e.desk?.alert_error ? `: ${e.desk.alert_error}` : ""}</dd></div>
               </dl>

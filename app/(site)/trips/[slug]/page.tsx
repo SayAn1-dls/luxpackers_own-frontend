@@ -40,8 +40,9 @@ export default async function TripPage({ params }: Props) {
           <section><h2>Booking and cancelling</h2>
             <div className="prose"><p>A 15% deposit confirms your place, with the balance due 20 days before travel. Cancel more than 30 days ahead for a refund, less any non-refundable costs. The <Link href="/refund-policy">refund policy</Link> has the details.</p></div>
           </section>
-          <section id="plan"><h2>Ask about this trip</h2>
-            <EnquiryForm kind="trip" trip={{ slug: trip.slug, name: trip.name }} months={nextMonths()} messageLabel="Anything we should know?" messageHint="Dates, who is travelling, what you would change" />
+          <section id="plan"><h2>Customise this trip</h2>
+            <p style={{ marginBottom: 28 }}>Change the dates, the pace or the places. Tell us what you need and a travel expert will rework the plan.</p>
+            <EnquiryForm kind="trip" trip={{ slug: trip.slug, name: trip.name, days: trip.days }} months={nextMonths()} />
           </section>
         </div>
         <aside className="panel">
@@ -52,7 +53,7 @@ export default async function TripPage({ params }: Props) {
             <div><dt>Style</dt><dd>{trip.style}</dd></div>
             <div><dt>Route</dt><dd>{trip.route.join(", ")}</dd></div>
           </dl>
-          <a className="button wide" href="#plan">Ask about this trip</a>
+          <a className="button wide" href="#plan">Customise this trip</a>
         </aside>
       </div>
       <section className="section"><div className="sectionhead"><h2>You might also like</h2></div><div className="trips">{others.map((t) => <TripCard key={t.id} trip={t} />)}</div></section>

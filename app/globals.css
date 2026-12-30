@@ -222,6 +222,7 @@ a:hover .frame img { scale: 1.03; }
 .contactlist li { border-bottom: 2px solid var(--ink); padding: 16px 0; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
 .form > * { grid-column: 1 / -1; min-width: 0; } .form > .half { grid-column: span 1; }
+.form h3:not(:first-child) { margin-top: 18px; }
 .field label, .field legend { display: block; font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
 .field input, .field select, .field textarea { width: 100%; min-height: 52px; padding: 12px 14px; border: 2px solid var(--ink);  background: #fff; font-size: 16px; }
 .field textarea { min-height: 136px; resize: vertical; line-height: 1.55; }

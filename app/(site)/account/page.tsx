@@ -5,6 +5,7 @@ import { TripCard, type CardTrip } from "@/components/trip-card";
 import { day } from "@/lib/format";
 import { requireViewer } from "@/lib/session";
 import { userDb } from "@/lib/supabase";
+import { hasBrief, tripBrief } from "@/lib/trip-brief";
 
 export const metadata = { title: "My account", robots: { index: false } };
 const words: Record<string, string> = { new: "Received", contacted: "In touch", planning: "Planning", won: "Booked", closed: "Closed" };
@@ -13,7 +14,7 @@ export default async function Account() {
   const viewer = await requireViewer("/account");
   const db = await userDb();
   const [enquiries, saved] = await Promise.all([
-    db.from("enquiries").select("id,reference,kind,destination,message,status,created_at,trip:trips(name)").eq("user_id", viewer.id).order("created_at", { ascending: false }).limit(50),
+    db.from("enquiries").select("id,reference,kind,destination,travellers,travel_month,details,message,status,created_at,trip:trips(name)").eq("user_id", viewer.id).order("created_at", { ascending: false }).limit(50),
     db.from("saved_trips").select("trip:trips(id,slug,name,route,nights,price_inr,photo)").eq("user_id", viewer.id).order("created_at", { ascending: false }),
   ]);
   if (enquiries.error || saved.error) throw new Error("Account data could not be loaded");
@@ -29,6 +30,7 @@ export default async function Account() {
               <li className="record" key={e.id}>
                 <p><strong style={{ fontWeight: 500 }}>{(e.trip as unknown as { name: string } | null)?.name || e.destination || (e.kind === "trip" ? "Trip enquiry" : e.kind === "internship" ? "Internship application" : "Support request")}</strong> <span className="status">{words[e.status]}</span></p>
                 <p className="small quiet">{e.reference}, {day(e.created_at)}</p>
+                {hasBrief(e.kind, e.details) && <dl>{tripBrief(e).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
                 <p className="message">{e.message}</p>
               </li>))}</ul>}
         </section>

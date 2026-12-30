@@ -48,6 +48,15 @@ async function send(settings: Settings, alert: Alert) {
 }
 
 const MAX_ATTEMPTS = 8;
+/** Our access key expired or was withdrawn. That is for us to fix, so no alert is ever given up on because of it. */
+const KEY_EXPIRED = 190;
+
+/** Makes every unsent alert due now, including the ones that were given up on. */
+export async function requeueAlerts() {
+  const { error } = await serviceDb().from("enquiry_desk")
+    .update({ alert_status: "waiting", alert_attempts: 0, alert_next_at: new Date().toISOString() }).in("alert_status", ["waiting", "failed"]);
+  if (error) throw new Error(`Could not requeue alerts: ${error.message}`);
+}
 
 /** Sends every alert that is due. Failures stay queued and are tried again later. */
 export async function deliverAlerts(limit = 10) {
@@ -56,8 +65,15 @@ export async function deliverAlerts(limit = 10) {
   const db = serviceDb();
   const { data, error } = await db.rpc("claim_alerts", { p_limit: limit });
   if (error) throw new Error(`Could not read the alert queue: ${error.message}`);
+  const claimed = (data ?? []) as Omit<Alert, "travellers" | "travel_month" | "details">[];
+  if (!claimed.length) return { sent: 0, failed: 0, connected: true };
+  const answers = await db.from("enquiries").select("id, travellers, travel_month, details").in("id", claimed.map((a) => a.enquiry_id));
+  // Claimed alerts come due again by themselves, so stopping here loses nothing.
+  if (answers.error) throw new Error(`Could not read the trip answers: ${answers.error.message}`);
+  const byId = new Map(answers.data.map(({ id, ...rest }) => [id as string, rest]));
   const results = await Promise.all(
-    ((data ?? []) as Alert[]).map(async (alert) => {
+    claimed.map(async (row) => {
+      const alert = { travellers: null, travel_month: "", details: {}, ...row, ...byId.get(row.enquiry_id) } as Alert;
       let update: Record<string, unknown>;
       let ok = false;
       try {
@@ -65,9 +81,10 @@ export async function deliverAlerts(limit = 10) {
         ok = true;
         update = { alert_status: "sent", alert_sent_at: new Date().toISOString(), alert_error: note };
       } catch (e) {
+        const giveUp = alert.attempts >= MAX_ATTEMPTS && !(e instanceof WhatsAppError && e.code === KEY_EXPIRED);
         update = {
           alert_error: e instanceof Error ? e.message : "Unknown error",
-          ...(alert.attempts >= MAX_ATTEMPTS ? { alert_status: "failed" } : {}),
+          ...(giveUp ? { alert_status: "failed" } : {}),
         };
       }
       const { error: saveError } = await db.from("enquiry_desk").update(update).eq("enquiry_id", alert.enquiry_id);

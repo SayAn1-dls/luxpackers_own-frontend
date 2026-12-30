@@ -26,19 +26,23 @@ export async function POST(request: Request) {
 
   const viewer = await getViewer().catch(() => null);
   const ipHash = createHmac("sha256", env.ipHashSecret).update(clientIp(request.headers)).digest("hex");
-  const { data, error } = await serviceDb()
+  const save = () => serviceDb()
     .rpc("submit_enquiry", { p: enquiry, p_user: viewer?.id ?? null, p_client_key: clientKey, p_ip_hash: ipHash })
     .single<{ id: string; reference: string; is_new: boolean }>();
+  let { data, error } = await save();
+  // No code means the database was never reached. The client key makes a second try safe: it cannot save twice.
+  if (error && !error.code) ({ data, error } = await save());
 
-  if (error) {
-    if (error.message.includes("rate_limited")) {
+  if (error || !data) {
+    if (error?.message.includes("rate_limited")) {
       return NextResponse.json({ error: "You have sent several enquiries this hour. Please email us instead." }, { status: 429 });
     }
-    console.error("enquiry not saved", error.code, error.message);
+    console.error("enquiry not saved", error?.code, error?.message);
     return NextResponse.json({ error: "We could not save your enquiry. Please try again in a minute." }, { status: 503 });
   }
 
   // The visitor gets their answer now; the WhatsApp alert goes out afterwards.
-  if (data.is_new) after(() => deliverAlerts().catch((e) => console.error("alerts", e)));
+  // Not only for new ones: after a retry, "not new" can still mean its alert has never been sent.
+  after(() => deliverAlerts().catch((e) => console.error("alerts", e)));
   return NextResponse.json({ reference: data.reference }, { status: 201 });
 }

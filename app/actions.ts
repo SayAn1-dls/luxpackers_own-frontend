@@ -7,7 +7,7 @@ import { env } from "@/lib/env";
 import { safeNext } from "@/lib/safe-next";
 import { getViewer, requireAdmin, setHint } from "@/lib/session";
 import { userDb, visitorAuth } from "@/lib/supabase";
-import { deliverAlerts } from "@/lib/whatsapp";
+import { deliverAlerts, requeueAlerts } from "@/lib/whatsapp";
 
 export type FormState = { error?: string; done?: string };
 
@@ -120,6 +120,7 @@ export async function updateEnquiry(_: FormState, form: FormData): Promise<FormS
 
 export async function retryAlerts() {
   await requireAdmin();
+  await requeueAlerts();
   await deliverAlerts(50);
   revalidatePath("/admin");
 }
